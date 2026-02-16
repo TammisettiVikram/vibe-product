@@ -1,0 +1,25 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  @apply m-0 min-h-screen bg-slate-50 text-slate-900 antialiased transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100;
+}
+
+.animated-dashboard-bg {
+  background: linear-gradient(-45deg, #f8fafc, #ffffff, #dbeafe, #f8fafc);
+  background-size: 300% 300%;
+}
+
+@media (prefers-color-scheme: dark) {
+  .animated-dashboard-bg {
+    background: linear-gradient(-45deg, #020617, #312e81, #1e3a8a, #020617);
+    background-size: 300% 300%;
+  }
+}
