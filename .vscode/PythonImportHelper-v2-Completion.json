@@ -1,0 +1,250 @@
+[
+    {
+        "label": "time",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "time",
+        "description": "time",
+        "detail": "time",
+        "documentation": {}
+    },
+    {
+        "label": "logging",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "logging",
+        "description": "logging",
+        "detail": "logging",
+        "documentation": {}
+    },
+    {
+        "label": "BaseHTTPMiddleware",
+        "importPath": "starlette.middleware.base",
+        "description": "starlette.middleware.base",
+        "isExtraImport": true,
+        "detail": "starlette.middleware.base",
+        "documentation": {}
+    },
+    {
+        "label": "APIRouter",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "Query",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "FastAPI",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "List",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "ITEMS",
+        "importPath": "app.data",
+        "description": "app.data",
+        "isExtraImport": true,
+        "detail": "app.data",
+        "documentation": {}
+    },
+    {
+        "label": "Item",
+        "importPath": "app.models",
+        "description": "app.models",
+        "isExtraImport": true,
+        "detail": "app.models",
+        "documentation": {}
+    },
+    {
+        "label": "BaseSettings",
+        "importPath": "pydantic_settings",
+        "description": "pydantic_settings",
+        "isExtraImport": true,
+        "detail": "pydantic_settings",
+        "documentation": {}
+    },
+    {
+        "label": "CORSMiddleware",
+        "importPath": "fastapi.middleware.cors",
+        "description": "fastapi.middleware.cors",
+        "isExtraImport": true,
+        "detail": "fastapi.middleware.cors",
+        "documentation": {}
+    },
+    {
+        "label": "settings",
+        "importPath": "app.config",
+        "description": "app.config",
+        "isExtraImport": true,
+        "detail": "app.config",
+        "documentation": {}
+    },
+    {
+        "label": "router",
+        "importPath": "app.routes.items",
+        "description": "app.routes.items",
+        "isExtraImport": true,
+        "detail": "app.routes.items",
+        "documentation": {}
+    },
+    {
+        "label": "LoggingMiddleware",
+        "importPath": "app.middleware.logging",
+        "description": "app.middleware.logging",
+        "isExtraImport": true,
+        "detail": "app.middleware.logging",
+        "documentation": {}
+    },
+    {
+        "label": "BaseModel",
+        "importPath": "pydantic",
+        "description": "pydantic",
+        "isExtraImport": true,
+        "detail": "pydantic",
+        "documentation": {}
+    },
+    {
+        "label": "json",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "json",
+        "description": "json",
+        "detail": "json",
+        "documentation": {}
+    },
+    {
+        "label": "LoggingMiddleware",
+        "kind": 6,
+        "importPath": "vibeproduct-backend.app.middleware.logging",
+        "description": "vibeproduct-backend.app.middleware.logging",
+        "peekOfCode": "class LoggingMiddleware(BaseHTTPMiddleware):\n    async def dispatch(self, request, call_next):\n        start_time = time.time()\n        response = await call_next(request)\n        process_time = time.time() - start_time\n        logging.info(f\"{request.method} {request.url.path} completed in {process_time:.4f}s\")\n        response.headers[\"X-Process-Time\"] = str(process_time)\n        return response",
+        "detail": "vibeproduct-backend.app.middleware.logging",
+        "documentation": {}
+    },
+    {
+        "label": "get_items",
+        "kind": 2,
+        "importPath": "vibeproduct-backend.app.routes.items",
+        "description": "vibeproduct-backend.app.routes.items",
+        "peekOfCode": "def get_items(q: str | None = Query(None, description=\"Search query\")):\n    \"\"\"\n    Returns items filtered by search query across name, description, category, and tag.\n    Case-insensitive.\n    \"\"\"\n    if not q:\n        return ITEMS\n    query = q.lower()\n    filtered = [\n        item for item in ITEMS",
+        "detail": "vibeproduct-backend.app.routes.items",
+        "documentation": {}
+    },
+    {
+        "label": "router",
+        "kind": 5,
+        "importPath": "vibeproduct-backend.app.routes.items",
+        "description": "vibeproduct-backend.app.routes.items",
+        "peekOfCode": "router = APIRouter(prefix=\"/api/items\", tags=[\"items\"])\n@router.get(\"/\", response_model=List[Item])\ndef get_items(q: str | None = Query(None, description=\"Search query\")):\n    \"\"\"\n    Returns items filtered by search query across name, description, category, and tag.\n    Case-insensitive.\n    \"\"\"\n    if not q:\n        return ITEMS\n    query = q.lower()",
+        "detail": "vibeproduct-backend.app.routes.items",
+        "documentation": {}
+    },
+    {
+        "label": "Settings",
+        "kind": 6,
+        "importPath": "vibeproduct-backend.app.config",
+        "description": "vibeproduct-backend.app.config",
+        "peekOfCode": "class Settings(BaseSettings):\n    APP_NAME: str = \"Vibe Dashboard API\"\n    VERSION: str = \"1.0.0\"\nsettings = Settings()",
+        "detail": "vibeproduct-backend.app.config",
+        "documentation": {}
+    },
+    {
+        "label": "settings",
+        "kind": 5,
+        "importPath": "vibeproduct-backend.app.config",
+        "description": "vibeproduct-backend.app.config",
+        "peekOfCode": "settings = Settings()",
+        "detail": "vibeproduct-backend.app.config",
+        "documentation": {}
+    },
+    {
+        "label": "ITEMS",
+        "kind": 5,
+        "importPath": "vibeproduct-backend.app.data",
+        "description": "vibeproduct-backend.app.data",
+        "peekOfCode": "ITEMS = [\n    Item(id=1, name=\"ChatGPT\", description=\"AI assistant for conversations\", category=\"AI\", tag=\"productivity\"),\n    Item(id=2, name=\"Notion\", description=\"All-in-one workspace\", category=\"Productivity\", tag=\"notes\"),\n    Item(id=3, name=\"Figma\", description=\"Collaborative design tool\", category=\"Design\", tag=\"ui\"),\n    Item(id=4, name=\"Stripe\", description=\"Payments infrastructure\", category=\"Finance\", tag=\"payments\"),\n    Item(id=5, name=\"Vercel\", description=\"Frontend deployment platform\", category=\"DevOps\", tag=\"hosting\"),\n    Item(id=6, name=\"Supabase\", description=\"Open source Firebase alternative\", category=\"Backend\", tag=\"database\"),\n]",
+        "detail": "vibeproduct-backend.app.data",
+        "documentation": {}
+    },
+    {
+        "label": "health_check",
+        "kind": 2,
+        "importPath": "vibeproduct-backend.app.main",
+        "description": "vibeproduct-backend.app.main",
+        "peekOfCode": "def health_check():\n    return {\"status\": \"ok\"}",
+        "detail": "vibeproduct-backend.app.main",
+        "documentation": {}
+    },
+    {
+        "label": "app",
+        "kind": 5,
+        "importPath": "vibeproduct-backend.app.main",
+        "description": "vibeproduct-backend.app.main",
+        "peekOfCode": "app = FastAPI(\n    title=settings.APP_NAME,\n    version=settings.VERSION\n)\n# CORS for Next.js frontend\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[\"*\"],  # You can restrict later\n    allow_credentials=True,\n    allow_methods=[\"*\"],",
+        "detail": "vibeproduct-backend.app.main",
+        "documentation": {}
+    },
+    {
+        "label": "Item",
+        "kind": 6,
+        "importPath": "vibeproduct-backend.app.models",
+        "description": "vibeproduct-backend.app.models",
+        "peekOfCode": "class Item(BaseModel):\n    id: int\n    name: str\n    description: str\n    category: str\n    tag: str",
+        "detail": "vibeproduct-backend.app.models",
+        "documentation": {}
+    },
+    {
+        "label": "_Known",
+        "kind": 6,
+        "importPath": "vibeproduct-frontend.node_modules.flatted.python.flatted",
+        "description": "vibeproduct-frontend.node_modules.flatted.python.flatted",
+        "peekOfCode": "class _Known:\n    def __init__(self):\n        self.key = []\n        self.value = []\nclass _String:\n    def __init__(self, value):\n        self.value = value\ndef _array_keys(value):\n    keys = []\n    i = 0",
+        "detail": "vibeproduct-frontend.node_modules.flatted.python.flatted",
+        "documentation": {}
+    },
+    {
+        "label": "_String",
+        "kind": 6,
+        "importPath": "vibeproduct-frontend.node_modules.flatted.python.flatted",
+        "description": "vibeproduct-frontend.node_modules.flatted.python.flatted",
+        "peekOfCode": "class _String:\n    def __init__(self, value):\n        self.value = value\ndef _array_keys(value):\n    keys = []\n    i = 0\n    for _ in value:\n        keys.append(i)\n        i += 1\n    return keys",
+        "detail": "vibeproduct-frontend.node_modules.flatted.python.flatted",
+        "documentation": {}
+    },
+    {
+        "label": "parse",
+        "kind": 2,
+        "importPath": "vibeproduct-frontend.node_modules.flatted.python.flatted",
+        "description": "vibeproduct-frontend.node_modules.flatted.python.flatted",
+        "peekOfCode": "def parse(value, *args, **kwargs):\n    json = _json.loads(value, *args, **kwargs)\n    wrapped = []\n    for value in json:\n        wrapped.append(_wrap(value))\n    input = []\n    for value in wrapped:\n        if isinstance(value, _String):\n            input.append(value.value)\n        else:",
+        "detail": "vibeproduct-frontend.node_modules.flatted.python.flatted",
+        "documentation": {}
+    },
+    {
+        "label": "stringify",
+        "kind": 2,
+        "importPath": "vibeproduct-frontend.node_modules.flatted.python.flatted",
+        "description": "vibeproduct-frontend.node_modules.flatted.python.flatted",
+        "peekOfCode": "def stringify(value, *args, **kwargs):\n    known = _Known()\n    input = []\n    output = []\n    i = int(_index(known, input, value))\n    while i < len(input):\n        output.append(_transform(known, input, input[i]))\n        i += 1\n    return _json.dumps(output, *args, **kwargs)",
+        "detail": "vibeproduct-frontend.node_modules.flatted.python.flatted",
+        "documentation": {}
+    }
+]
